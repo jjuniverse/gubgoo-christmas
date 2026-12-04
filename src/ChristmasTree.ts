@@ -40,9 +40,9 @@ export function createChristmasTree(small=false){
   put(new T.TubeGeometry(path,300,.022,5,false),gold,0,0,0);
   // Shared bulb geometry and materials reduce draw calls and provide an animated shimmer.
   const lightMats=Array.from({length:6},()=>new T.MeshBasicMaterial({color:0xffe3a0}));
-  const bulbGeo=new T.SphereGeometry(.065,8,6);
-  const bulbMatrix=new T.Matrix4();
-  for(let k=0;k<6;k++){const count=small?8:20;const inst=new T.InstancedMesh(bulbGeo,lightMats[k],count);for(let j=0;j<count;j++){const p=path.getPoint((j*6+k)/(count*6));bulbMatrix.makeTranslation(p.x,p.y,p.z);inst.setMatrixAt(j,bulbMatrix);}root.add(inst);}
+  const bulbGeo=new T.SphereGeometry(.105,10,8);
+  const bulbMatrix=new T.Matrix4();const glowCanvas=document.createElement('canvas');glowCanvas.width=64;glowCanvas.height=64;const ctx=glowCanvas.getContext('2d')!;const gradient=ctx.createRadialGradient(32,32,0,32,32,32);gradient.addColorStop(0,'rgba(255,255,220,1)');gradient.addColorStop(.18,'rgba(255,212,95,.85)');gradient.addColorStop(.48,'rgba(255,165,45,.28)');gradient.addColorStop(1,'rgba(255,165,45,0)');ctx.fillStyle=gradient;ctx.fillRect(0,0,64,64);const glowTex=new T.CanvasTexture(glowCanvas);const glowMat=new T.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.85});
+  for(let k=0;k<6;k++){const count=small?8:20;const inst=new T.InstancedMesh(bulbGeo,lightMats[k],count);for(let j=0;j<count;j++){const p=path.getPoint((j*6+k)/(count*6));bulbMatrix.makeTranslation(p.x,p.y,p.z);inst.setMatrixAt(j,bulbMatrix);if(!small||j%2===0){const halo=new T.Sprite(glowMat);halo.position.copy(p);halo.scale.set(.7,.7,1);root.add(halo);}}root.add(inst);}
   const ornamentMats=[red,gold,standard(0xe8eee8,.21,.22),standard(0x317aa0,.26,.35),standard(0x80ad55,.32,.16)];
   const messages=['올해도 정말 수고했어요.','작은 행복이 눈처럼 쌓이기를!','달콤한 휴식이 함께하기를!','언제나 든든한 동료가 곁에 있기를!','예상하지 못한 행운이 찾아오기를!','소중한 사람들과 따뜻한 연말을!','내년에도 즐거운 길을 달려가요!'];
   for(let i=0;i<(small?16:39);i++){
@@ -84,5 +84,5 @@ export function createChristmasTree(small=false){
     box(wrapping,0,h*.5,0,w,h,d,g);box(gold,0,h*.5,0,.13,h+.024,d+.024,g);box(gold,0,h*.5,0,w+.024,h+.024,.13,g);
     ell(gold,-.10,h+.085,0,.15,.065,.075,g).rotation.z=.25;ell(gold,.10,h+.085,0,.15,.065,.075,g).rotation.z=-.25;
   }
-  return {root,animate(now:number){lightMats.forEach((m,i)=>{const k=.72+.28*Math.sin(now*.0026+i*1.3);m.color.setRGB(k,k*.77,k*.31);});starMat.emissiveIntensity=.4+.23*(.5+.5*Math.sin(now*.0018));}};
+  const starHalo=new T.Sprite(glowMat);starHalo.position.set(0,9.46,0);starHalo.scale.set(2.6,2.6,1);root.add(starHalo);return {root,dispose(){glowTex.dispose();},animate(now:number){lightMats.forEach((m,i)=>{const k=.89+.11*Math.sin(now*.0026+i*1.3);m.color.setRGB(k,k*.85,k*.48);});starMat.emissiveIntensity=.85+.28*(.5+.5*Math.sin(now*.0018));glowMat.opacity=.72+.20*(.5+.5*Math.sin(now*.002));}};
 }
