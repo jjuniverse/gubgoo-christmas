@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-export function createChristmasTree(){
+export function createChristmasTree(small=false){
   const root=new T.Group();
   root.userData.message='트리의 불빛만큼 따뜻한 연말이 되길!';
   const standard=(color:number,roughness=.7,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
@@ -16,11 +16,11 @@ export function createChristmasTree(){
   const profile=[new T.Vector2(.025,-1),new T.Vector2(.27,-.89),new T.Vector2(.51,-.65),new T.Vector2(.61,-.25),new T.Vector2(.55,.22),new T.Vector2(.34,.67),new T.Vector2(.045,1)];
   const curve=new T.SplineCurve(profile);
   const branchGeometry=new T.LatheGeometry(curve.getPoints(24),12);
-  const levels=10;
+  const levels=small?7:10;
   for(let layer=0;layer<levels;layer++){
     const u=layer/(levels-1),y=1.45+u*6.9;
     const r=3.45*Math.pow(1-u,.83)+.32;
-    const count=Math.max(6,Math.round(r*5.4));
+    const count=Math.max(6,Math.round(r*(small?3.2:5.4)));
     ell(foliage[1],0,y+.27,0,r*.70,.79,r*.70);
     for(let j=0;j<count;j++){
       const a=j/count*Math.PI*2+layer*.71+(rand()-.5)*.12;
@@ -42,10 +42,10 @@ export function createChristmasTree(){
   const lightMats=Array.from({length:6},()=>new T.MeshBasicMaterial({color:0xffe3a0}));
   const bulbGeo=new T.SphereGeometry(.065,8,6);
   const bulbMatrix=new T.Matrix4();
-  for(let k=0;k<6;k++){const count=20;const inst=new T.InstancedMesh(bulbGeo,lightMats[k],count);for(let j=0;j<count;j++){const p=path.getPoint((j*6+k)/120);bulbMatrix.makeTranslation(p.x,p.y,p.z);inst.setMatrixAt(j,bulbMatrix);}root.add(inst);}
+  for(let k=0;k<6;k++){const count=small?8:20;const inst=new T.InstancedMesh(bulbGeo,lightMats[k],count);for(let j=0;j<count;j++){const p=path.getPoint((j*6+k)/(count*6));bulbMatrix.makeTranslation(p.x,p.y,p.z);inst.setMatrixAt(j,bulbMatrix);}root.add(inst);}
   const ornamentMats=[red,gold,standard(0xe8eee8,.21,.22),standard(0x317aa0,.26,.35),standard(0x80ad55,.32,.16)];
   const messages=['올해도 정말 수고했어요.','작은 행복이 눈처럼 쌓이기를!','달콤한 휴식이 함께하기를!','언제나 든든한 동료가 곁에 있기를!','예상하지 못한 행운이 찾아오기를!','소중한 사람들과 따뜻한 연말을!','내년에도 즐거운 길을 달려가요!'];
-  for(let i=0;i<39;i++){
+  for(let i=0;i<(small?16:39);i++){
     const y=1.55+(i%9)*.77,a=i*2.399,r=radiusAt(y)*.98;
     const g=new T.Group();g.position.set(Math.cos(a)*r,y-.10,Math.sin(a)*r);g.rotation.y=Math.PI/2-a;root.add(g);
     g.userData.message='🎄 '+messages[i%messages.length];
@@ -77,7 +77,7 @@ export function createChristmasTree(){
   const star=put(starGeo,starMat,0,9.46,-.1);star.userData.message='⭐ 새해에는 바라는 모든 일에 한 걸음 더 가까워지길!';
   // A second crossed star gives the topper an attractive silhouette from every side.
   const cross=put(starGeo,starMat,-.1,9.46,0);cross.rotation.y=Math.PI/2;cross.userData.message=star.userData.message;
-  for(let i=0;i<13;i++){
+  for(let i=0;i<(small?0:13);i++){
     const a=i*2.399,r=2.55+rand()*.9,w=.58+rand()*.48,h=.46+rand()*.46,d=.55+rand()*.32;
     const g=new T.Group();g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);g.rotation.y=a+.3;root.add(g);
     const wrapping=ornamentMats[i%ornamentMats.length];
