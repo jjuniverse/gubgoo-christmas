@@ -29,3 +29,5 @@ input,button,a{touch-action:manipulation}
 .id-preview-image{display:block;width:100%;height:auto;border-radius:12px;margin:12px auto;touch-action:pan-y;-webkit-touch-callout:default;user-select:auto}
 .id-save-hint{font-size:12px;color:#526e6b}
 .id-download{display:block;text-align:center;background:#fffdf7;color:#244743;border:1px solid #d6d1c6;border-radius:13px;padding:13px;margin-top:9px;font-weight:700;text-decoration:none}
+
+.join-error{color:#982c36;background:#ffebe5;border:1px solid #e8b6ad;border-radius:12px;padding:12px;margin:0;scroll-margin:24px;font-size:14px;font-weight:650}.resident-label .arrival-welcome{color:#ac6a2c;font-weight:750;font-size:12px}
