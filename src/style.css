@@ -31,3 +31,5 @@ input,button,a{touch-action:manipulation}
 .id-download{display:block;text-align:center;background:#fffdf7;color:#244743;border:1px solid #d6d1c6;border-radius:13px;padding:13px;margin-top:9px;font-weight:700;text-decoration:none}
 
 .join-error{color:#982c36;background:#ffebe5;border:1px solid #e8b6ad;border-radius:12px;padding:12px;margin:0;scroll-margin:24px;font-size:14px;font-weight:650}.resident-label .arrival-welcome{color:#ac6a2c;font-weight:750;font-size:12px}
+
+.secret-book progress{accent-color:#bd914c}.secret-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.secret-grid button{display:grid;justify-items:center;gap:5px;min-height:90px;padding:10px 5px;background:#fffdf7}.secret-grid button:disabled{background:#ece8df;color:#867e70;cursor:default}.secret-grid button span{font-size:27px}.secret-grid button small{margin:0;font-size:11px;line-height:1.35}.secret-hint{font-size:13px;color:#776f65}.secret-detail{white-space:pre-line;text-align:left;background:#fffdf7;border-radius:12px;padding:16px;line-height:1.8}.secret-discovery{z-index:18}.secret-discovery button+button{margin-top:8px}
