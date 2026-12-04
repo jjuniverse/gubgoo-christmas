@@ -1,0 +1,9 @@
+name = "gubgoo-christmas-api"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+[vars]
+APP_ORIGIN = "https://jjuniverse.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "gubgoo-christmas"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
