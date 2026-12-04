@@ -6,4 +6,4 @@ APP_ORIGIN = "https://jjuniverse.github.io"
 [[d1_databases]]
 binding = "DB"
 database_name = "gubgoo-christmas"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "5de16cab-3dfe-4423-84a3-3d21d152c2ee"
