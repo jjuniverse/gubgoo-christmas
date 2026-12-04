@@ -2,7 +2,7 @@ import * as T from 'three';
 
 export function createChristmasTree(small=false){
   const root=new T.Group();
-  root.userData.message='트리의 불빛만큼 따뜻한 연말이 되길!';
+  let blinkUntil=0;root.userData.treeBlink=()=>{blinkUntil=performance.now()+3200;};
   const standard=(color:number,roughness=.7,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
   const foliage=[0x124d32,0x20653c,0x2e7945,0x438a48,0x57994e].map(c=>standard(c,.85));
   const bark=standard(0x79513b),white=standard(0xfff9ed,.65),gold=standard(0xeebc54,.24,.65),red=standard(0xb92036,.36,.12);
@@ -84,5 +84,5 @@ export function createChristmasTree(small=false){
     box(wrapping,0,h*.5,0,w,h,d,g);box(gold,0,h*.5,0,.13,h+.024,d+.024,g);box(gold,0,h*.5,0,w+.024,h+.024,.13,g);
     ell(gold,-.10,h+.085,0,.15,.065,.075,g).rotation.z=.25;ell(gold,.10,h+.085,0,.15,.065,.075,g).rotation.z=-.25;
   }
-  const starHalo=new T.Sprite(glowMat);starHalo.position.set(0,9.46,0);starHalo.scale.set(2.6,2.6,1);root.add(starHalo);return {root,dispose(){glowTex.dispose();},animate(now:number){lightMats.forEach((m,i)=>{const k=.89+.11*Math.sin(now*.0026+i*1.3);m.color.setRGB(k,k*.85,k*.48);});starMat.emissiveIntensity=.85+.28*(.5+.5*Math.sin(now*.0018));glowMat.opacity=.72+.20*(.5+.5*Math.sin(now*.002));}};
+  const starHalo=new T.Sprite(glowMat);starHalo.position.set(0,9.46,0);starHalo.scale.set(2.6,2.6,1);root.add(starHalo);return {root,dispose(){glowTex.dispose();},animate(now:number){lightMats.forEach((m,i)=>{const k=now<blinkUntil?(Math.floor((blinkUntil-now)/320)%2===0?1.7:.06):.89+.11*Math.sin(now*.0026+i*1.3);m.color.setRGB(k,k*.85,k*.48);});starMat.emissiveIntensity=.85+.28*(.5+.5*Math.sin(now*.0018));glowMat.opacity=now<blinkUntil?(Math.floor((blinkUntil-now)/320)%2===0?1:.025):.72+.20*(.5+.5*Math.sin(now*.002));if(now<blinkUntil)starMat.emissiveIntensity=Math.floor((blinkUntil-now)/320)%2===0?2:.08;}};
 }
