@@ -71,6 +71,7 @@ export function createWinterVillageDecor(){
     case 8:disk(0,h+.45,d/2+.21,.32,ivory);box(g,timber,0,h+.53,d/2+.28,.035,.24,.025);box(g,timber,.08,h+.42,d/2+.28,.16,.035,.025);for(let j=0;j<3;j++)box(g,ivory,1.12,.19+j*.10,front,.52,.09,.37);break;
     case 9:{const star=new T.Shape();for(let j=0;j<10;j++){const a=Math.PI/2+j*Math.PI/5,r=j%2?.14:.34;j?star.lineTo(Math.cos(a)*r,Math.sin(a)*r):star.moveTo(Math.cos(a)*r,Math.sin(a)*r);}star.closePath();mesh(g,new T.ExtrudeGeometry(star,{depth:.08,bevelEnabled:true,bevelSize:.025,bevelThickness:.025}),glow,0,h+rise+.32,d/2+.12);ell(g,glow,1.16,.62,front,.23,.23,.23);box(g,door,1.16,.25,front,.46,.50,.46);break;}
   }
+  g.userData.footprint={halfX:(w/2+.30)*scale,halfZ:(d/2+.95)*scale};
   g.userData.building={name:kind.name,desc:kind.desc,height:(h+rise+(index%10===0?1.8:.85))*scale};
   pool(x,z,5.2*scale);
   return g;
